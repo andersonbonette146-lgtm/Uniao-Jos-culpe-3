@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>União José Culpi Master - Oficial</title>
+    <style>
+        :root {
+            --bg: #121417; --card-bg: #1c1f24; --gold: #d4af37;
+            --gold-dark: #b8860b; --text-gray: #a0a0a0; --red: #ff4d4d;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg); color: white;
+            margin: 0; padding: 15px; display: flex; justify-content: center;
+        }
+
+        .app-container { width: 100%; max-width: 400px; }
+
+        /* HEADER */
+        .header { text-align: center; margin-bottom: 20px; }
+        .main-logo {
+            width: 100px; height: 100px; border-radius: 50%;
+            border: 3px solid var(--gold); box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+
+        /* PERFIL */
+        .profile-card {
+            background: linear-gradient(145deg, #23272e, #1a1d22);
+            padding: 20px; border-radius: 25px; border: 1px solid #333;
+            display: flex; align-items: center; gap: 15px; box-shadow: 5px 5px 15px #000;
+        }
+
+        .avatar-img {
+            width: 70px; height: 70px; border-radius: 12px;
+            border: 2px solid var(--gold); object-fit: cover; background: #222;
+        }
+
+        .player-info h2 { margin: 0; color: var(--gold); text-transform: uppercase; font-size: 1.1em; }
+
+        /* SEÇÕES */
+        .section {
+            background: var(--card-bg); margin-top: 15px; padding: 15px;
+            border-radius: 20px; border: 1px solid var(--gold);
+        }
+
+        .section-title {
+            text-align: center; font-size: 0.85em; color: var(--gold);
+            text-transform: uppercase; margin-bottom: 12px; font-weight: bold; display: block;
+        }
+
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .stat-item { font-size: 0.8em; display: flex; align-items: center; gap: 6px; }
+
+        /* HISTÓRICO */
+        .history-card {
+            background: #1a1d22; padding: 15px; border-radius: 15px;
+            margin-bottom: 10px; border: 1px solid #333; position: relative;
+        }
+
+        .confronto {
+            font-weight: bold; font-size: 0.9em; margin: 5px 0;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+
+        .vs-text { color: var(--gold); font-size: 0.7em; margin: 0 5px; }
+
+        .btn-delete {
+            position: absolute; top: 12px; right: 12px;
+            background: none; border: none; color: var(--red);
+            font-size: 1.1em; cursor: pointer;
+        }
+
+        /* TABELA */
+        table { width: 100%; font-size: 0.75em; border-collapse: collapse; text-align: center; }
+        th { color: var(--gold); padding: 8px; border-bottom: 1px solid #333; }
+        td { padding: 8px; border-bottom: 1px solid #222; }
+
+        /* BOTÕES E INPUTS */
+        .btn-add {
+            background: linear-gradient(145deg, #d4af37, #b8860b);
+            color: black; width: 100%; padding: 12px; border-radius: 50px;
+            border: none; font-weight: bold; margin-top: 15px; cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .hidden { display: none; }
+        input { 
+            width: 100%; padding: 10px; margin: 5px 0; border-radius: 10px; 
+            border: 1px solid #444; background: #000; color: white; box-sizing: border-box; 
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <div class="header">
+        <img src="https://i.ibb.co/0V0x0x0/escudo.jpg" id="team-logo" class="main-logo">
+    </div>
+
+    <div class="profile-card">
+        <img src="https://via.placeholder.com/70/222/d4af37?text=Foto" id="player-img" class="avatar-img">
+        <div class="player-info">
+            <h2 id="p-name" contenteditable="true">CARREGANDO...</h2>
+            <p id="p-rank" style="margin:2px 0; font-size:0.8em">🏆 Ranking: --</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <span class="section-title">Resumo Cloud (Total)</span>
+        <div class="stats-grid">
+            <div class="stat-item">⚽ <span id="tg">0</span> Gols</div>
+            <div class="stat-item">🅰️ <span id="ta">0</span> Assist.</div>
+            <div class="stat-item">🟨 <span id="tam">0</span> Amarelos</div>
+            <div class="stat-item">🟥 <span id="tv">0</span> Vermelhos</div>
+        </div>
+    </div>
+
+    <div class="section">
+        <span class="section-title">Histórico de Confrontos</span>
+        <div id="historico-lista">Buscando dados...</div>
+    </div>
+
+    <button class="btn-add" onclick="document.getElementById('form').classList.toggle('hidden')">+ Novo Jogo</button>
+
+    <div id="form" class="section hidden">
+        <input type="text" id="in-adv" placeholder="Nome do Adversário (ex: Piratas)">
+        <input type="date" id="in-data">
+        <div style="display:flex; gap:5px">
+            <input type="number" id="in-g" placeholder="Gols">
+            <input type="number" id="in-a" placeholder="Ast">
+        </div>
+        <div style="display:flex; gap:5px">
+            <input type="number" id="in-am" placeholder="🟨 CA">
+            <input type="number" id="in-ve" placeholder="🟥 CV">
+        </div>
+        <button class="btn-add" id="btn-salvar">Gravar na Nuvem</button>
+    </div>
+
+    <div class="section">
+        <span class="section-title">Stats Acumuladas por Time</span>
+        <table>
+            <thead><tr><th>Time</th><th>G</th><th>A</th><th>🟨</th><th>🟥</th></tr></thead>
+            <tbody id="tabela-corpo"></tbody>
+        </table>
+    </div>
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyAbbJJbClFl052-PlMN9K3QYcE_crf-dIc",
+        authDomain: "uniao-jose-culpi.firebaseapp.com",
+        projectId: "uniao-jose-culpi",
+        storageBucket: "uniao-jose-culpi.firebasestorage.app",
+        messagingSenderId: "675014129523",
+        appId: "1:675014129523:web:bd799e50ca43219d073706"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const colPartidas = collection(db, "partidas");
+    const docPerfil = doc(db, "config", "perfil");
+
+    // Salvar no Firebase
+    document.getElementById('btn-salvar').onclick = async () => {
+        const p = {
+            adv: document.getElementById('in-adv').value || "Piratas",
+            dt: document.getElementById('in-data').value || "2024-04-26",
+            g: parseInt(document.getElementById('in-g').value) || 0,
+            a: parseInt(document.getElementById('in-a').value) || 0,
+            am: parseInt(document.getElementById('in-am').value) || 0,
+            ve: parseInt(document.getElementById('in-ve').value) || 0,
+            timestamp: Date.now()
+        };
+        await addDoc(colPartidas, p);
+        document.getElementById('form').classList.add('hidden');
+        document.querySelectorAll('#form input').forEach(i => i.value = "");
+    };
+
+    // Atualização em Tempo Real
+    onSnapshot(colPartidas, (snapshot) => {
+        const partidas = [];
+        snapshot.forEach(doc => partidas.push({ id: doc.id, ...doc.data() }));
+        render(partidas);
+    });
+
+    function render(dados) {
+        const hist = document.getElementById('historico-lista');
+        const tab = document.getElementById('tabela-corpo');
+        let tg=0, ta=0, tam=0, tv=0;
+        let times = {};
+
+        hist.innerHTML = "";
+        tab.innerHTML = "";
+
+        dados.sort((a,b) => b.timestamp - a.timestamp).forEach(p => {
+            tg += p.g; ta += p.a; tam += (p.am || 0); tv += (p.ve || 0);
+            
+            const dt = p.dt ? p.dt.split('-').reverse().join('/') : "--/--";
+
+            hist.innerHTML += `
+                <div class="history-card">
+                    <button class="btn-del" data-id="${p.id}" style="position:absolute; right:10px; background:none; border:none; color:red; cursor:pointer;">🗑️</button>
+                    <small style="color:var(--text-gray); font-size:0.6em">${dt}</small>
+                    <div class="confronto">
+                        <span>União José Culpi</span> <span class="vs-text">VS</span> <span style="color:var(--gold)">${p.adv}</span>
+                    </div>
+                    <div style="font-size:0.8em; font-weight:bold">⚽ ${p.g} | 🅰️ ${p.a} | 🟨 ${p.am || 0} | 🟥 ${p.ve || 0}</div>
+                </div>`;
+            
+            if(!times[p.adv]) times[p.adv] = {g:0, a:0, am:0, ve:0};
+            times[p.adv].g += p.g; times[p.adv].a += p.a;
+            times[p.adv].am += (p.am || 0); times[p.adv].ve += (p.ve || 0);
+        });
+
+        // Evento Excluir
+        document.querySelectorAll('.btn-del').forEach(btn => {
+            btn.onclick = async () => { if(confirm("Apagar jogo?")) await deleteDoc(doc(db, "partidas", btn.dataset.id)); };
+        });
+
+        for(let t in times) {
+            tab.innerHTML += `<tr><td>${t}</td><td>${times[t].g}</td><td>${times[t].a}</td><td>${times[t].am}</td><td>${times[t].ve}</td></tr>`;
+        }
+        
+        document.getElementById('tg').innerText = tg; 
+        document.getElementById('ta').innerText = ta;
+        document.getElementById('tam').innerText = tam;
+        document.getElementById('tv').innerText = tv;
+
+        const r = document.getElementById('p-rank');
+        r.innerText = tg >= 20 ? "🏆 Ranking: Black Elite" : "🥈 Ranking: Artilheiro Master";
+    }
+
+    // Perfil
+    async function carregarPerfil() {
+        const p = await getDoc(docPerfil);
+        document.getElementById('p-name').innerText = p.exists() ? p.data().nome : "SEU NOME";
+    }
+    document.getElementById('p-name').onblur = async () => {
+        await setDoc(docPerfil, { nome: document.getElementById('p-name').innerText });
+    };
+    carregarPerfil();
+</script>
+</body>
+</html>
